@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pomodoro-pulse"
+version = "1.0.0"
+description = "Native Linux Pomodoro focus timer built with Python, PyQt6, and Qt Quick."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "praashon" },
+]
+keywords = ["pomodoro", "timer", "focus", "pyqt6", "qml", "linux", "kde", "wayland"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Scheduling",
+    "Topic :: Utilities",
+]
+# Runtime relies on system PyQt6 (python3-pyqt6 / python-pyqt6) with zero extra pip deps.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/praashon/pomodoro"
+Repository = "https://github.com/praashon/pomodoro"
+Issues = "https://github.com/praashon/pomodoro/issues"
+
+[project.scripts]
+pomodoro = "pomodoro.main:run"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pomodoro = [
+    "qml/*.qml",
+    "qml/components/*.qml",
+    "qml/drawers/*.qml",
+    "qml/visualizers/*.qml",
+    "assets/icons/*.svg",
+    "assets/icons/*.png",
+]
