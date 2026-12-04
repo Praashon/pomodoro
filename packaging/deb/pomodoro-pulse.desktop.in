@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Pomodoro Pulse
+GenericName=Focus Timer
+Comment=Native Linux Pomodoro focus timer with ambient soundscapes
+Exec=@EXEC@
+Icon=@ICON@
+Terminal=false
+Categories=Utility;Office;Clock;
+Keywords=pomodoro;timer;focus;productivity;break;
+StartupWMClass=pomodoro-pulse
+StartupNotify=true
+Actions=Toggle;Background;
+
+[Desktop Action Toggle]
+Name=Play / Pause Timer
+Exec=@EXEC@ toggle
+
+[Desktop Action Background]
+Name=Start in System Tray
+Exec=@EXEC@ --background

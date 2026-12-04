@@ -1,0 +1,15 @@
+Package: pomodoro-pulse
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: all
+Installed-Size: @INSTALLED_SIZE@
+Maintainer: praashon <praashon@users.noreply.github.com>
+Homepage: https://github.com/praashon/pomodoro
+Depends: python3 (>= 3.11), python3-pyqt6, python3-pyqt6.qtquick, python3-pyqt6.qtmultimedia, python3-pyqt6.qtsvg, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtquick-effects, qml6-module-qtquick-particles, qml6-module-qtquick-shapes, qml6-module-qtquick-window
+Description: Native Linux Pomodoro focus timer with ambient soundscapes
+ Pomodoro Pulse is a native Linux Pomodoro focus timer built with Python,
+ PyQt6, and Qt Quick. It includes four GPU-accelerated timer visualizers,
+ procedural ambient soundscapes and completion chimes, local SQLite session
+ history, a floating mini-timer, a live system tray ring, interactive D-Bus
+ notifications, and CLI/Waybar integration.
