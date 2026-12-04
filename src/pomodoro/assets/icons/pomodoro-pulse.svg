@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <!-- Deep studio obsidian-crimson squircle backdrop -->
+    <linearGradient id="bgGrad" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#2D1517"/>
+      <stop offset="48%" stop-color="#1B1011"/>
+      <stop offset="100%" stop-color="#110A0B"/>
+    </linearGradient>
+
+    <!-- Subtle radial warm highlight behind dial -->
+    <radialGradient id="ambientGlow" cx="50%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#FF5A3D" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#D93829" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#110A0B" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Specular top bevel sheen -->
+    <linearGradient id="rimHighlight" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFE6DC" stop-opacity="0.22"/>
+      <stop offset="35%" stop-color="#FF9A80" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- Precision vermilion-coral ring sweep -->
+    <linearGradient id="ringGrad" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+      <stop offset="0%" stop-color="#FF7F54"/>
+      <stop offset="45%" stop-color="#FF5638"/>
+      <stop offset="100%" stop-color="#C82820"/>
+    </linearGradient>
+
+    <!-- Inner recessed dial plate -->
+    <radialGradient id="dialPlate" cx="46%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#2A191A"/>
+      <stop offset="100%" stop-color="#150D0E"/>
+    </radialGradient>
+
+    <!-- Botanical twin-leaf calyx gradient -->
+    <linearGradient id="leafLeft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="leafRight" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle container -->
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bgGrad)"/>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#ambientGlow)"/>
+  <rect x="26" y="26" width="460" height="460" rx="110" fill="none" stroke="url(#rimHighlight)" stroke-width="3"/>
+
+  <!-- Subtle outer horological index ticks (12 positions around center 256, 278) -->
+  <g stroke="#FAF0EB" stroke-opacity="0.22" stroke-width="3.5" stroke-linecap="round">
+    <line x1="256" y1="100" x2="256" y2="112"/>
+    <line x1="345" y1="124" x2="339" y2="134"/>
+    <line x1="410" y1="189" x2="400" y2="195"/>
+    <line x1="434" y1="278" x2="422" y2="278"/>
+    <line x1="410" y1="367" x2="400" y2="361"/>
+    <line x1="345" y1="432" x2="339" y2="422"/>
+    <line x1="256" y1="456" x2="256" y2="444"/>
+    <line x1="167" y1="432" x2="173" y2="422"/>
+    <line x1="102" y1="367" x2="112" y2="361"/>
+    <line x1="78" y1="278" x2="90" y2="278"/>
+    <line x1="102" y1="189" x2="112" y2="195"/>
+    <line x1="167" y1="124" x2="173" y2="134"/>
+  </g>
+
+  <!-- Recessed inner bezel plate -->
+  <circle cx="256" cy="278" r="118" fill="url(#dialPlate)" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="2"/>
+
+  <!-- Deep track ring -->
+  <circle cx="256" cy="278" r="138" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="26"/>
+
+  <!-- Soft outer bloom ring under active arc -->
+  <path d="M 256 140 A 138 138 0 1 1 118 278"
+        fill="none" stroke="#FF5A3D" stroke-opacity="0.24" stroke-width="44" stroke-linecap="round"/>
+
+  <!-- Precision sweeping vermilion tomato ring (270 deg clockwise from 12 o'clock) -->
+  <path d="M 256 140 A 138 138 0 1 1 118 278"
+        fill="none" stroke="url(#ringGrad)" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Crisp luminous comet pip at active progress head (9 o'clock) -->
+  <circle cx="118" cy="278" r="13" fill="#FFF2EB" fill-opacity="0.96"/>
+  <circle cx="118" cy="278" r="7" fill="#FF6B4A"/>
+
+  <!-- Minimal horological center needle & pivot (Braun-inspired precision) -->
+  <line x1="256" y1="278" x2="256" y2="210" stroke="#FAF2ED" stroke-width="7" stroke-linecap="round"/>
+  <line x1="256" y1="278" x2="296" y2="302" stroke="#FF6A48" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="256" cy="278" r="12" fill="#FAF2ED"/>
+  <circle cx="256" cy="278" r="5.5" fill="#1C1112"/>
+
+  <!-- Botanical twin-leaf calyx perched cleanly at crown -->
+  <g transform="translate(256, 134)">
+    <!-- Subtle stem -->
+    <path d="M 0 6 C 0 -14 5 -26 11 -35" fill="none" stroke="#34D399" stroke-width="6.5" stroke-linecap="round"/>
+    <!-- Left botanical leaf -->
+    <path d="M -2 4 C -18 -20 -46 -26 -64 -10 C -46 8 -20 12 -2 4 Z" fill="url(#leafLeft)"/>
+    <!-- Right botanical leaf -->
+    <path d="M 2 4 C 16 -22 44 -30 64 -16 C 48 6 22 12 2 4 Z" fill="url(#leafRight)"/>
+    <!-- Delicate central leaf veins -->
+    <path d="M -6 2 C -22 -6 -38 -10 -50 -8" fill="none" stroke="#064E3B" stroke-opacity="0.35" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 6 2 C 22 -8 38 -14 50 -13" fill="none" stroke="#064E3B" stroke-opacity="0.35" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>
