@@ -160,10 +160,10 @@ Item {
                   ? (0.965 + root.breathValue * 0.085)
                   : (0.985 + root.breathValue * 0.048))
         opacity: {
-            var base = root.isDark ? 0.24 : 0.14
+            var base = root.isDark ? 0.24 : 0.035
             var delta = root.isRunning || root.isOvertime
-                        ? (root.isBreakPhase ? 0.26 : 0.18)
-                        : 0.05
+                        ? (root.isBreakPhase ? (root.isDark ? 0.26 : 0.045) : (root.isDark ? 0.18 : 0.035))
+                        : (root.isDark ? 0.05 : 0.01)
             return base + root.breathValue * delta
         }
         antialiasing: true
@@ -253,15 +253,15 @@ Item {
                 var tW = root.trackWidth
                 var rInner = root.innerCavityRadius
 
-                var hairAlpha = root.isDark ? 0.11 : 0.10
+                var hairAlpha = root.isDark ? 0.11 : 0.15
                 var hairColor = root.isDark
                                 ? "rgba(255, 255, 255, " + hairAlpha + ")"
-                                : "rgba(0, 0, 0, " + hairAlpha + ")"
+                                : "rgba(24, 23, 21, " + hairAlpha + ")"
 
                 // Subtle outer perimeter reference hairline
                 ctx.beginPath()
                 ctx.arc(cx, cy, rOuter + 3.5, 0, Math.PI * 2)
-                ctx.strokeStyle = root.isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.06)"
+                ctx.strokeStyle = root.isDark ? "rgba(255,255,255,0.05)" : "rgba(24,23,21,0.09)"
                 ctx.lineWidth = 1.0
                 ctx.stroke()
 
@@ -280,12 +280,12 @@ Item {
                     if (isCardinal) {
                         ctx.strokeStyle = root.isDark
                                           ? "rgba(255, 255, 255, 0.34)"
-                                          : "rgba(0, 0, 0, 0.30)"
+                                          : "rgba(24, 23, 21, 0.42)"
                         ctx.lineWidth = 1.6
                     } else if (isMajor) {
                         ctx.strokeStyle = root.isDark
                                           ? "rgba(255, 255, 255, 0.22)"
-                                          : "rgba(0, 0, 0, 0.20)"
+                                          : "rgba(24, 23, 21, 0.28)"
                         ctx.lineWidth = 1.25
                     } else {
                         ctx.strokeStyle = hairColor
@@ -360,7 +360,7 @@ Item {
             id: bloomArcSource
             anchors.fill: parent
             visible: root.sweepDeg > 0.15
-            opacity: root.isDark ? 0.72 : 0.42
+            opacity: root.isDark ? 0.72 : 0.14
 
             Shape {
                 anchors.fill: parent
@@ -420,7 +420,7 @@ Item {
             // Inner specular optical filament
             ShapePath {
                 fillColor: "transparent"
-                strokeColor: Qt.lighter(root.accentColor, 1.42)
+                strokeColor: root.isDark ? Qt.lighter(root.accentColor, 1.42) : Qt.rgba(1, 1, 1, 0.32)
                 strokeWidth: Math.max(1.8, root.trackWidth * 0.24)
                 capStyle: ShapePath.RoundCap
                 strokeStyle: ShapePath.SolidLine
@@ -528,7 +528,7 @@ Item {
                 height: width
                 radius: width * 0.5
                 color: root.accentColor
-                opacity: root.isDark ? 0.68 : 0.44
+                opacity: root.isDark ? 0.68 : 0.18
                 antialiasing: true
 
                 layer.enabled: true

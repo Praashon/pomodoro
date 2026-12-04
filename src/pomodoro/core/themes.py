@@ -10,6 +10,22 @@ from pomodoro.core.config import Config
 
 THEMES: list[dict[str, Any]] = [
     {
+        "id": "studio_paper",
+        "name": "Studio Paper",
+        "tagline": "Warm drafting paper and Braun vermilion",
+        "isDark": False,
+        "bg": "#F6F4EF",
+        "surface": "#FFFFFF",
+        "elev": "#ECE8DF",
+        "text": "#181715",
+        "muted": "#6B675E",
+        "focus": "#D64527",
+        "focusGlow": "#40D64527",
+        "shortBreak": "#2A8465",
+        "longBreak": "#2C63B8",
+        "track": "#DDD8CE",
+    },
+    {
         "id": "tomato_ember",
         "name": "Tomato Ember",
         "tagline": "Warm espresso and kiln-fired vermilion",
@@ -143,11 +159,11 @@ class ThemeManager(QObject):
     def __init__(self, config: Config | None = None, parent: QObject | None = None) -> None:
         super().__init__(parent)
         self._config = config
-        initial_theme = str(config.get("theme_id", "tomato_ember")) if config else "tomato_ember"
+        initial_theme = str(config.get("theme_id", "studio_paper")) if config else "studio_paper"
         initial_vis = (
             str(config.get("visualizer_id", "radiant_halo")) if config else "radiant_halo"
         )
-        self._theme_id = initial_theme if initial_theme in _THEME_BY_ID else "tomato_ember"
+        self._theme_id = initial_theme if initial_theme in _THEME_BY_ID else "studio_paper"
         self._visualizer_id = initial_vis if initial_vis in _VISUALIZER_IDS else "radiant_halo"
 
     @pyqtProperty(str, notify=themeChanged)

@@ -180,7 +180,7 @@ Window {
             var cy = height * 0.43
             var rad = Math.max(width, height) * 0.52
             var grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, rad)
-            var peakAlpha = darkMode ? 0.11 : 0.08
+            var peakAlpha = darkMode ? 0.11 : 0.025
             grad.addColorStop(0.0, Qt.rgba(glowCol.r, glowCol.g, glowCol.b, peakAlpha))
             grad.addColorStop(0.55, Qt.rgba(glowCol.r, glowCol.g, glowCol.b, peakAlpha * 0.25))
             grad.addColorStop(1.0, Qt.rgba(glowCol.r, glowCol.g, glowCol.b, 0.0))
@@ -263,7 +263,7 @@ Window {
                 if (typeof audio !== "undefined" && audio) audio.playClick("toggle")
                 if (typeof appCtrl !== "undefined" && appCtrl) appCtrl.togglePip()
                 event.accepted = true
-            } else if (event.key >= Qt.Key_1 && event.key <= Qt.Key_6) {
+            } else if (event.key >= Qt.Key_1 && event.key <= Qt.Key_7) {
                 if (typeof audio !== "undefined" && audio) audio.playClick("tap")
                 if (typeof themeMgr !== "undefined" && themeMgr) {
                     themeMgr.setThemeByIndex(event.key - Qt.Key_1)

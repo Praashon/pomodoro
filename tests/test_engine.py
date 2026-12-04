@@ -287,9 +287,10 @@ class TestThemeManager(unittest.TestCase):
             cfg = Config(Path(td) / "config.json")
             mgr = ThemeManager(config=cfg)
 
-            self.assertEqual(len(THEMES), 6)
+            self.assertEqual(len(THEMES), 7)
             self.assertEqual(len(VISUALIZERS), 4)
-            self.assertEqual(mgr.themeId, "tomato_ember")
+            self.assertEqual(mgr.themeId, "studio_paper")
+            self.assertFalse(mgr.currentTheme["isDark"])
             self.assertEqual(mgr.visualizerId, "radiant_halo")
 
             required_keys = {
@@ -312,10 +313,14 @@ class TestThemeManager(unittest.TestCase):
                 self.assertEqual(required_keys, set(t.keys()))
 
             mgr.setThemeByIndex(1)
+            self.assertEqual(mgr.themeId, "tomato_ember")
+            self.assertTrue(mgr.currentTheme["isDark"])
+
+            mgr.setThemeByIndex(2)
             self.assertEqual(mgr.themeId, "matcha_zen")
             self.assertFalse(mgr.currentTheme["isDark"])
 
-            mgr.setThemeByIndex(5)
+            mgr.setThemeByIndex(6)
             self.assertEqual(mgr.themeId, "frost_minimal")
             self.assertFalse(mgr.currentTheme["isDark"])
 

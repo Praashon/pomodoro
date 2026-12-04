@@ -763,7 +763,7 @@ Item {
                                         { k: "M", d: "Mute audio" },
                                         { k: "Z", d: "Zen mode" },
                                         { k: "P", d: "Mini-timer" },
-                                        { k: "1-6", d: "Switch theme" },
+                                        { k: "1-7", d: "Switch theme" },
                                         { k: "Esc", d: "Close / Exit" }
                                     ]
 

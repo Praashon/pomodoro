@@ -45,7 +45,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "urgent_notifications": True,
     "daily_goal": 8,
     # Theme & visualizer
-    "theme_id": "tomato_ember",
+    "theme_id": "studio_paper",
     "visualizer_id": "radiant_halo",
     # Audio
     "chime_id": "tibetan_bowl",

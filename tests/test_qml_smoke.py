@@ -225,19 +225,31 @@ class TestQmlSmoke(unittest.TestCase):
                 return out_path
 
             # ------------------------------------------------------------------
-            # 1. Tomato Ember + Radiant Halo (~35% progress, active running)
+            # 1. Studio Paper (default light) + Horological Dial (~35% progress)
             # ------------------------------------------------------------------
-            theme_mgr.setTheme("tomato_ember")
-            theme_mgr.setVisualizer("radiant_halo")
+            self.assertEqual(theme_mgr.themeId, "studio_paper")
+            theme_mgr.setTheme("studio_paper")
+            theme_mgr.setVisualizer("horological_dial")
             engine.setPhase("focus")
             engine.setTask("Refine horological dial", "Design")
             set_running_progress(0.35)
-            _pump_ms(app, 780)
+            _pump_ms(app, 820)
             main_win.setProperty("pointerRecentlyActive", True)
-            grab_window(main_win, "01_tomato_ember_radiant_halo.png")
+            grab_window(main_win, "01_studio_paper_horological.png")
 
             # ------------------------------------------------------------------
-            # 2. Matcha Zen (warm light theme) + Liquid Vessel (~45% progress)
+            # 2. Studio Paper (default light) + Radiant Halo (~38% progress)
+            # ------------------------------------------------------------------
+            theme_mgr.setTheme("studio_paper")
+            theme_mgr.setVisualizer("radiant_halo")
+            engine.setTask("Review architecture spec", "Focus")
+            set_running_progress(0.38)
+            _pump_ms(app, 820)
+            main_win.setProperty("pointerRecentlyActive", True)
+            grab_window(main_win, "02_studio_paper_radiant_halo.png")
+
+            # ------------------------------------------------------------------
+            # 3. Matcha Zen (warm light theme) + Liquid Vessel (~45% progress)
             # ------------------------------------------------------------------
             theme_mgr.setTheme("matcha_zen")
             theme_mgr.setVisualizer("liquid_vessel")
@@ -245,10 +257,32 @@ class TestQmlSmoke(unittest.TestCase):
             set_running_progress(0.45)
             _pump_ms(app, 820)
             main_win.setProperty("pointerRecentlyActive", True)
-            grab_window(main_win, "02_matcha_zen_liquid_vessel.png")
+            grab_window(main_win, "03_matcha_zen_liquid_vessel.png")
 
             # ------------------------------------------------------------------
-            # 3. Midnight Neon (OLED dark) + mid-celebration shockwave/particles/pill
+            # 4. Tomato Ember (dark theme) + Radiant Halo (~35% progress)
+            # ------------------------------------------------------------------
+            theme_mgr.setTheme("tomato_ember")
+            theme_mgr.setVisualizer("radiant_halo")
+            engine.setTask("Audit audio fade curves", "Deep Work")
+            set_running_progress(0.35)
+            _pump_ms(app, 820)
+            main_win.setProperty("pointerRecentlyActive", True)
+            grab_window(main_win, "04_tomato_ember_radiant_halo.png")
+
+            # ------------------------------------------------------------------
+            # 5. Catppuccin Mocha + Tomato Bloom (~75% progress)
+            # ------------------------------------------------------------------
+            theme_mgr.setTheme("catppuccin_mocha")
+            theme_mgr.setVisualizer("tomato_bloom")
+            engine.setTask("Polish botanical canvas", "Design")
+            set_running_progress(0.75)
+            _pump_ms(app, 820)
+            main_win.setProperty("pointerRecentlyActive", True)
+            grab_window(main_win, "05_catppuccin_tomato_bloom.png")
+
+            # ------------------------------------------------------------------
+            # 6. Midnight Studio (OLED dark) + mid-celebration burst
             # ------------------------------------------------------------------
             theme_mgr.setTheme("midnight_neon")
             theme_mgr.setVisualizer("radiant_halo")
@@ -258,70 +292,51 @@ class TestQmlSmoke(unittest.TestCase):
             main_win.setProperty("pointerRecentlyActive", True)
             app_ctrl.triggerTestCelebration()
             _pump_ms(app, 420)
-            grab_window(main_win, "03_midnight_neon_celebration.png")
-            # Wait briefly for celebration to settle / stop before next shots
-            _pump_ms(app, 250)
+            grab_window(main_win, "06_midnight_neon_celebration.png")
 
-            # ------------------------------------------------------------------
-            # 4. Catppuccin Mocha + Tomato Bloom (~75% progress)
-            # ------------------------------------------------------------------
-            theme_mgr.setTheme("catppuccin_mocha")
-            theme_mgr.setVisualizer("tomato_bloom")
-            engine.setTask("Polish botanical canvas", "Design")
-            set_running_progress(0.75)
-            # Wait out remaining celebration overlay (~3.5s) so shot 4 is clean
-            _pump_ms(app, 3200)
-            main_win.setProperty("pointerRecentlyActive", True)
-            grab_window(main_win, "04_catppuccin_tomato_bloom.png")
-
-            # ------------------------------------------------------------------
-            # 5. Sunset Amber + Horological Dial (~60% progress)
-            # ------------------------------------------------------------------
-            theme_mgr.setTheme("sunset_amber")
+            # Wait out remaining celebration overlay (~3.5s) before clean drawer shots
+            theme_mgr.setTheme("studio_paper")
             theme_mgr.setVisualizer("horological_dial")
-            engine.setTask("Audit audio fade curves", "Deep Work")
-            set_running_progress(0.60)
-            _pump_ms(app, 820)
+            engine.setTask("Refine horological dial", "Design")
+            set_running_progress(0.35)
+            _pump_ms(app, 3400)
             main_win.setProperty("pointerRecentlyActive", True)
-            grab_window(main_win, "05_sunset_amber_horological.png")
 
             # ------------------------------------------------------------------
-            # 6. Tomato Ember + StatsDrawer open (7-day chart & daily goal ring)
+            # 7. Studio Paper + StatsDrawer open (7-day chart & daily goal ring)
             # ------------------------------------------------------------------
-            theme_mgr.setTheme("tomato_ember")
-            theme_mgr.setVisualizer("radiant_halo")
-            set_running_progress(0.35)
-            _pump_ms(app, 780)
             main_win.setProperty("activeDrawer", "stats")
             _pump_ms(app, 480)
-            grab_window(main_win, "06_stats_drawer.png")
+            grab_window(main_win, "07_stats_drawer.png")
 
             # ------------------------------------------------------------------
-            # 7. ThemeDrawer open (6 theme swatches + 4 visualizer cards)
+            # 8. Studio Paper + ThemeDrawer open (7 theme swatches + 4 visualizers)
             # ------------------------------------------------------------------
             main_win.setProperty("activeDrawer", "theme")
             _pump_ms(app, 480)
-            grab_window(main_win, "07_theme_drawer.png")
+            grab_window(main_win, "08_theme_drawer.png")
 
             # ------------------------------------------------------------------
-            # 8. SoundDrawer open (chimes & 4 ambient sliders)
+            # 9. Studio Paper + SoundDrawer open (chimes & 4 ambient sliders)
             # ------------------------------------------------------------------
             main_win.setProperty("activeDrawer", "sound")
             _pump_ms(app, 480)
-            grab_window(main_win, "08_sound_drawer.png")
+            grab_window(main_win, "09_sound_drawer.png")
 
-            # Close drawer and also exercise SettingsDrawer & Frost Minimal light theme
+            # Exercise SettingsDrawer, Sunset Amber, and Frost Minimal light theme
             main_win.setProperty("activeDrawer", "settings")
             _pump_ms(app, 420)
+            theme_mgr.setTheme("sunset_amber")
+            _pump_ms(app, 420)
             theme_mgr.setTheme("frost_minimal")
-            _pump_ms(app, 780)
+            _pump_ms(app, 420)
             main_win.setProperty("activeDrawer", "")
             _pump_ms(app, 320)
 
             # ------------------------------------------------------------------
-            # 9. Floating MiniTimerWindow PiP pill (240x76)
+            # 10. Studio Paper floating MiniTimerWindow PiP pill (240x76)
             # ------------------------------------------------------------------
-            theme_mgr.setTheme("tomato_ember")
+            theme_mgr.setTheme("studio_paper")
             set_running_progress(0.38)
             _pump_ms(app, 780)
             app_ctrl.togglePip()
@@ -336,7 +351,7 @@ class TestQmlSmoke(unittest.TestCase):
             self.assertIsNotNone(pip_win, "MiniTimerWindow (240x76) was not found among QQuickWindows")
             assert pip_win is not None
             self.assertTrue(pip_win.isVisible(), "MiniTimerWindow should be visible when pipVisible is True")
-            grab_window(pip_win, "09_mini_pip.png")
+            grab_window(pip_win, "10_mini_pip.png")
 
             # ------------------------------------------------------------------
             # Exercise remaining states: short_break, long_break, overtime, strict, zen

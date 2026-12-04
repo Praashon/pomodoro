@@ -149,17 +149,17 @@ Item {
     }
     onIsOvertimeChanged: sweepCanvas.repaint()
 
-    // Subtle precision ambient glow beneath bezel
+    // Subtle precision ambient glow (dark) or soft architectural drop shadow (light) beneath bezel
     Rectangle {
         id: bezelAura
         x: root.cx - width * 0.5
-        y: root.cy - height * 0.5
-        width: root.bezelRadius * 1.94
+        y: root.cy - height * 0.5 + (root.isDark ? 0 : 5)
+        width: root.bezelRadius * (root.isDark ? 1.94 : 1.98)
         height: width
         radius: width * 0.5
-        color: root.accentColor
+        color: root.isDark ? root.accentColor : "#1A1815"
         opacity: root.isDark ? (0.14 + root.displayProgress * 0.10 + root.pusherFlash * 0.18)
-                             : (0.06 + root.displayProgress * 0.06 + root.pusherFlash * 0.12)
+                             : (0.09 + root.pusherFlash * 0.05)
         antialiasing: true
 
         layer.enabled: true
@@ -230,10 +230,10 @@ Item {
                     bezelGrad.addColorStop(0.68, "rgba(0, 0, 0, 0.45)")
                     bezelGrad.addColorStop(1.0, "rgba(255, 255, 255, 0.14)")
                 } else {
-                    bezelGrad.addColorStop(0.0, "rgba(255, 255, 255, 0.92)")
-                    bezelGrad.addColorStop(0.42, "rgba(180, 180, 184, 0.40)")
-                    bezelGrad.addColorStop(0.75, "rgba(100, 100, 108, 0.28)")
-                    bezelGrad.addColorStop(1.0, "rgba(255, 255, 255, 0.72)")
+                    bezelGrad.addColorStop(0.0, "rgba(255, 255, 255, 0.98)")
+                    bezelGrad.addColorStop(0.40, "rgba(222, 218, 210, 0.85)")
+                    bezelGrad.addColorStop(0.76, "rgba(182, 177, 167, 0.62)")
+                    bezelGrad.addColorStop(1.0, "rgba(248, 246, 242, 0.94)")
                 }
 
                 ctx.beginPath()
@@ -242,7 +242,7 @@ Item {
                 ctx.fill()
 
                 // Recessed chamfer outer ring edge
-                ctx.strokeStyle = root.isDark ? "rgba(255,255,255,0.14)" : "rgba(0,0,0,0.14)"
+                ctx.strokeStyle = root.isDark ? "rgba(255,255,255,0.14)" : "rgba(24,23,21,0.16)"
                 ctx.lineWidth = 1.1
                 ctx.stroke()
 
@@ -313,10 +313,10 @@ Item {
                         ctx.strokeStyle = "rgba(" + tr + "," + tg + "," + tb + ",0.84)"
                         ctx.lineWidth = 2.2
                     } else if (isFive) {
-                        ctx.strokeStyle = "rgba(" + tr + "," + tg + "," + tb + ",0.58)"
+                        ctx.strokeStyle = "rgba(" + tr + "," + tg + "," + tb + "," + (root.isDark ? "0.58" : "0.66") + ")"
                         ctx.lineWidth = 1.65
                     } else {
-                        ctx.strokeStyle = "rgba(" + mr + "," + mg + "," + mb + ",0.38)"
+                        ctx.strokeStyle = "rgba(" + mr + "," + mg + "," + mb + "," + (root.isDark ? "0.38" : "0.48") + ")"
                         ctx.lineWidth = 0.95
                     }
                     ctx.lineCap = "butt"
@@ -448,13 +448,15 @@ Item {
                 ctx.translate(cx, cy)
                 ctx.rotate(needleRad)
 
-                // Subtle mechanical axis sightline behind center cavity (no interference with 25:00 text)
-                ctx.beginPath()
-                ctx.moveTo(-rCav * 0.28, 0)
-                ctx.lineTo(rCav - 4, 0)
-                ctx.strokeStyle = "rgba(" + ar + "," + ag + "," + ab + ",0.10)"
-                ctx.lineWidth = 1.0
-                ctx.stroke()
+                // Subtle mechanical axis sightline behind center cavity (dark mode only; keeps light enamel spotless)
+                if (root.isDark) {
+                    ctx.beginPath()
+                    ctx.moveTo(-rCav * 0.28, 0)
+                    ctx.lineTo(rCav - 4, 0)
+                    ctx.strokeStyle = "rgba(" + ar + "," + ag + "," + ab + ",0.10)"
+                    ctx.lineWidth = 1.0
+                    ctx.stroke()
+                }
 
                 // Subtle drop shadow under active needle blade
                 ctx.save()
@@ -465,7 +467,7 @@ Item {
                 ctx.lineTo(rChapOut + 4, 0.7)
                 ctx.lineTo(rCav - 14, 2.0)
                 ctx.closePath()
-                ctx.fillStyle = "rgba(0, 0, 0, 0.28)"
+                ctx.fillStyle = root.isDark ? "rgba(0, 0, 0, 0.28)" : "rgba(24, 23, 21, 0.16)"
                 ctx.fill()
                 ctx.restore()
 

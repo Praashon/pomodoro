@@ -9,75 +9,80 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&labelColor=1E1717" alt="Python 3.11+" />
-  <img src="https://img.shields.io/badge/UI-PyQt6%20%2F%20Qt%20Quick%206-41CD52?style=flat-square&labelColor=1E1717" alt="PyQt6 / Qt Quick 6" />
-  <img src="https://img.shields.io/badge/Linux-Wayland%20%26%20X11-4A5568?style=flat-square&labelColor=1E1717" alt="Linux Wayland and X11" />
-  <img src="https://img.shields.io/badge/Package-Debian%20.deb-A81D33?style=flat-square&labelColor=1E1717" alt="Debian .deb Package" />
-  <img src="https://img.shields.io/badge/License-MIT-FF5A3D?style=flat-square&labelColor=1E1717" alt="MIT License" />
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&labelColor=181715" alt="Python 3.11+" />
+  <img src="https://img.shields.io/badge/UI-PyQt6%20%2F%20Qt%20Quick%206-41CD52?style=flat-square&labelColor=181715" alt="PyQt6 / Qt Quick 6" />
+  <img src="https://img.shields.io/badge/Linux-Wayland%20%26%20X11-4A5568?style=flat-square&labelColor=181715" alt="Linux Wayland and X11" />
+  <img src="https://img.shields.io/badge/Package-Debian%20.deb-A81D33?style=flat-square&labelColor=181715" alt="Debian .deb Package" />
+  <img src="https://img.shields.io/badge/License-MIT-D64527?style=flat-square&labelColor=181715" alt="MIT License" />
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/01_tomato_ember_radiant_halo.png" alt="Pomodoro Pulse main window in Tomato Ember theme with Radiant Halo visualizer" width="420" />
+  <img src="docs/screenshots/01_studio_paper_horological.png" alt="Pomodoro Pulse main window in default Studio Paper light theme with Horological Dial visualizer" width="420" />
 </p>
 
 ---
 
 ## Visual Showcase
 
-### Visualizers and Themes
+### Default Light Theme, Palettes, and Visualizers
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/screenshots/01_tomato_ember_radiant_halo.png" alt="Tomato Ember theme with Radiant Halo visualizer" width="360" /><br />
-      <strong>Tomato Ember + Radiant Halo</strong><br />
-      <sub>Orbital progress ring with trailing ember</sub>
+      <img src="docs/screenshots/01_studio_paper_horological.png" alt="Studio Paper default light theme with Horological Dial visualizer" width="360" /><br />
+      <strong>Studio Paper (Default) + Horological Dial</strong><br />
+      <sub>Warm drafting paper, Braun vermilion, and 60-minute chronograph</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/screenshots/02_matcha_zen_liquid_vessel.png" alt="Matcha Zen theme with Liquid Vessel visualizer" width="360" /><br />
-      <strong>Matcha Zen + Liquid Vessel</strong><br />
-      <sub>Frosted glass sphere that drains as you work</sub>
+      <img src="docs/screenshots/02_studio_paper_radiant_halo.png" alt="Studio Paper light theme with Radiant Halo visualizer" width="360" /><br />
+      <strong>Studio Paper + Radiant Halo</strong><br />
+      <sub>Clean orbital progress ring on warm archival paper</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/screenshots/04_catppuccin_tomato_bloom.png" alt="Catppuccin Mocha theme with Tomato Bloom visualizer" width="360" /><br />
+      <img src="docs/screenshots/03_matcha_zen_liquid_vessel.png" alt="Matcha Zen warm light theme with Liquid Vessel visualizer" width="360" /><br />
+      <strong>Matcha Zen + Liquid Vessel</strong><br />
+      <sub>Washi paper palette with frosted glass fluid vessel</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/04_tomato_ember_radiant_halo.png" alt="Tomato Ember dark theme with Radiant Halo visualizer" width="360" /><br />
+      <strong>Tomato Ember + Radiant Halo</strong><br />
+      <sub>Warm espresso dark mode with trailing ember ring</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/05_catppuccin_tomato_bloom.png" alt="Catppuccin Mocha dark theme with Tomato Bloom visualizer" width="360" /><br />
       <strong>Catppuccin Mocha + Tomato Bloom</strong><br />
       <sub>Botanical medallion dial that ripens to completion</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/screenshots/05_sunset_amber_horological.png" alt="Sunset Amber theme with Horological Dial visualizer" width="360" /><br />
-      <strong>Sunset Amber + Horological Dial</strong><br />
-      <sub>60-minute chronograph dial with sweeping hand</sub>
+      <img src="docs/screenshots/06_midnight_neon_celebration.png" alt="Midnight Studio dark theme showing particle celebration overlay" width="360" /><br />
+      <strong>Midnight Studio + Particle Celebration</strong><br />
+      <sub>Session completion burst and elapsed summary</sub>
     </td>
   </tr>
 </table>
 
-### Celebration, Drawers, and Analytics
+### Drawers, Soundscape, and Analytics
 
 <table>
   <tr>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/03_midnight_neon_celebration.png" alt="Midnight Studio theme showing particle celebration overlay" width="360" /><br />
-      <strong>Midnight Studio + Particle Celebration</strong><br />
-      <sub>Session completion burst and elapsed summary</sub>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/08_theme_drawer.png" alt="Appearance and Visualizer drawer in Studio Paper light theme" width="260" /><br />
+      <strong>Appearance &amp; Visualizers</strong><br />
+      <sub>7 curated themes and 4 visualizers</sub>
     </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/07_theme_drawer.png" alt="Appearance and Visualizer drawer" width="360" /><br />
-      <strong>Appearance &amp; Visualizer Drawer</strong><br />
-      <sub>Live switching across 6 curated themes and 4 visualizers</sub>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/09_sound_drawer.png" alt="Procedural Audio and Soundscape Mixer drawer in Studio Paper light theme" width="260" /><br />
+      <strong>Audio &amp; Soundscape Mixer</strong><br />
+      <sub>Synthesized chimes and 4 ambient loops</sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/08_sound_drawer.png" alt="Procedural Audio and Soundscape Mixer drawer" width="360" /><br />
-      <strong>Procedural Audio &amp; Soundscape Mixer</strong><br />
-      <sub>Synthesized chimes, tactile clicks, ticks, and 4 ambient loops</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/06_stats_drawer.png" alt="Focus History and 7-Day Analytics drawer" width="360" /><br />
-      <strong>Focus History &amp; 7-Day Analytics</strong><br />
-      <sub>Daily goals, streaks, tag breakdown, and JSON/CSV export</sub>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/07_stats_drawer.png" alt="Focus History and 7-Day Analytics drawer in Studio Paper light theme" width="260" /><br />
+      <strong>History &amp; 7-Day Analytics</strong><br />
+      <sub>Goals, streaks, tags, and JSON/CSV export</sub>
     </td>
   </tr>
 </table>
@@ -85,7 +90,7 @@
 ### Floating Always-on-Top Mini-Timer (PiP)
 
 <p align="center">
-  <img src="docs/screenshots/09_mini_pip.png" alt="Floating always-on-top Mini-Timer PiP pill" width="260" /><br />
+  <img src="docs/screenshots/10_mini_pip.png" alt="Floating always-on-top Mini-Timer PiP pill in Studio Paper light theme" width="260" /><br />
   <strong>Floating Mini-Timer (PiP)</strong><br />
   <sub>Compact draggable always-on-top pill for active focus blocks</sub>
 </p>
@@ -111,9 +116,9 @@ Pomodoro Pulse is designed as a quiet, long-running Linux desktop utility rather
 - **Tomato Bloom**: Botanical heirloom medallion that ripens as focus time accumulates.
 - **Horological Dial**: 60-minute chronograph dial with chapter ring and sweeping hand.
 
-### Six Curated Themes with Animated Transitions
+### 7 Curated Themes with Animated Transitions
+- **Light palettes**: *Studio Paper* (default: warm drafting paper, deep graphite ink, and Braun signal vermilion), *Matcha Zen* (warm washi paper and ceremonial matcha), and *Frost Minimal* (matte porcelain and signal orange).
 - **Dark palettes**: *Tomato Ember* (espresso and vermilion), *Midnight Studio* (obsidian and electric cobalt), *Catppuccin Mocha* (velvet charcoal and peach), and *Sunset Amber* (smoked walnut and brass).
-- **Light palettes**: *Matcha Zen* (warm washi paper and ceremonial matcha) and *Frost Minimal* (matte porcelain and signal orange).
 - Accent colors transition smoothly between Focus, Short Break, and Long Break phases, with an optional Reduced Motion setting and Zen Mode that fades peripheral chrome.
 
 ### Gentle Overtime and Strict Mode Workflows
@@ -226,7 +231,7 @@ cd pomodoro
 | `M` | Mute / unmute all audio |
 | `Z` | Toggle Zen Mode |
 | `P` | Toggle floating Mini-Timer (PiP) |
-| `1-6` | Switch between the 6 themes |
+| `1-7` | Switch between the 7 themes |
 | `Esc` | Close active drawer or exit Zen Mode |
 
 Note: In the main control bar, press and hold the Reset button for one second to prevent accidental resets during a running focus session.
@@ -334,7 +339,7 @@ pomodoro/
 |   |   |-- config.py             # XDG-compliant JSON configuration store
 |   |   |-- engine.py             # Monotonic timer state machine (overtime & strict mode)
 |   |   |-- storage.py            # SQLite session history, analytics, and JSON/CSV export
-|   |   `-- themes.py             # Six curated palettes and four visualizer definitions
+|   |   `-- themes.py             # Seven curated palettes and four visualizer definitions
 |   |-- linux/
 |   |   |-- autostart.py          # XDG autostart desktop entry manager
 |   |   |-- ipc.py                # Single-instance Unix domain socket IPC server/client

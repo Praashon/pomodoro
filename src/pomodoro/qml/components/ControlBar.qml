@@ -325,15 +325,22 @@ Item {
                 SpringAnimation { spring: 5.5; damping: 0.42 }
             }
 
-            // Ambient soft glow under CTA
+            // Ambient soft glow under CTA (subtle physical elevation shadow in light mode)
             Rectangle {
                 id: ctaGlow
-                anchors.centerIn: parent
-                width: parent.width + 10
-                height: parent.height + 10
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.verticalCenterOffset: (theme && !theme.isDark) ? 3 : 0
+                width: parent.width + ((theme && !theme.isDark) ? 4 : 10)
+                height: parent.height + ((theme && !theme.isDark) ? 4 : 10)
                 radius: height / 2
-                color: theme ? theme.accent : "#FF5A3D"
-                opacity: root.strictFocusLocked ? 0.14 : (ctaMouse.containsMouse ? 0.30 : 0.20)
+                color: (theme && !theme.isDark) ? "#181715" : (theme ? theme.accent : "#FF5A3D")
+                opacity: {
+                    if (theme && !theme.isDark) {
+                        return root.strictFocusLocked ? 0.07 : (ctaMouse.containsMouse ? 0.16 : 0.12)
+                    }
+                    return root.strictFocusLocked ? 0.14 : (ctaMouse.containsMouse ? 0.30 : 0.20)
+                }
                 Behavior on opacity { NumberAnimation { duration: 220 } }
 
                 SequentialAnimation on scale {
@@ -377,8 +384,9 @@ Item {
                     color: theme ? Qt.rgba(theme.accent.r, theme.accent.g, theme.accent.b, 0.35) : "#55FF5A3D"
                 }
 
-                // Inner specular top edge highlight (inset cleanly inside pill radius)
+                // Inner specular top edge highlight (dark mode only; matte tactile finish on light paper)
                 Rectangle {
+                    visible: theme ? theme.isDark : true
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.top: parent.top

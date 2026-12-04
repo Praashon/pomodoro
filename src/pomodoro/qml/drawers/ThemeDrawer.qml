@@ -169,7 +169,7 @@ Item {
                             }
                             Item { Layout.fillWidth: true }
                             Text {
-                                text: "Keys 1-6"
+                                text: "Keys 1-7"
                                 color: theme ? theme.muted : "#A8958E"
                                 font.pixelSize: 11
                                 opacity: 0.72

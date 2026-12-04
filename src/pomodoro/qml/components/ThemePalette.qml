@@ -78,7 +78,7 @@ QtObject {
         ColorAnimation { duration: palette._transitionDuration; easing.type: Easing.InOutCubic }
     }
 
-    property color hairline: isDark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.08)
+    property color hairline: isDark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.10)
     Behavior on hairline {
         ColorAnimation { duration: palette._transitionDuration; easing.type: Easing.InOutCubic }
     }
